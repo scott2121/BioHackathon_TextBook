@@ -1,0 +1,147 @@
+{
+  "baseNs": "https://rdf-textbook.example/ns#",
+  "resourceNs": "https://rdf-textbook.example/id/",
+  "title": "RDFデータベース 実践教科書（ライブ版）",
+  "description": "RDFデータベースを『作る・使う・最適化する・パイプラインに流す』ための実践知と、現場の課題を集約するライブ教科書。会場の生の声をその場で本文に統合します。",
+  "lifecycleStages": [
+    { "id": "intro", "label": "導入" },
+    { "id": "create", "label": "作る" },
+    { "id": "use", "label": "使う" },
+    { "id": "optimize", "label": "最適化" },
+    { "id": "pipeline", "label": "パイプライン" },
+    { "id": "challenge", "label": "課題" },
+    { "id": "meta", "label": "メタ" }
+  ],
+  "chapters": [
+    {
+      "slug": "intro",
+      "title": "はじめに：RDFとRDFデータベースとは",
+      "lifecycleStage": "intro",
+      "order": 1,
+      "summary": "RDFのデータモデルとトリプルストアの全体像、RDB/プロパティグラフとの違い、使うべき場面と避けるべき場面を概観する。",
+      "topics": [
+        { "id": "what-is-rdf", "label": "RDFデータモデル", "description": "トリプル（主語・述語・目的語）、IRI、リテラル、空白ノード、グラフという基本構成要素。" },
+        { "id": "why-rdf", "label": "なぜRDF/グラフか", "description": "スキーマ柔軟性・データ統合・標準語彙の利点と、リレーショナル/プロパティグラフとの比較。" },
+        { "id": "triplestore-landscape", "label": "主要トリプルストア概観", "description": "代表的なRDFストアの特徴と選定観点（OSS/商用、規模、推論、SPARQL対応）。" },
+        { "id": "when-not", "label": "向く場面・向かない場面", "description": "RDFが効く問題と、避けるべき/別解が良い問題の見極め。" }
+      ],
+      "tools": ["Apache Jena", "Eclipse RDF4J", "Virtuoso", "GraphDB", "Blazegraph", "Oxigraph", "Stardog", "Amazon Neptune", "QLever"],
+      "challenges": ["学習コストの高さ", "用語の氾濫", "適材適所の判断"]
+    },
+    {
+      "slug": "model",
+      "title": "モデリング：語彙とオントロジーの設計",
+      "lifecycleStage": "create",
+      "order": 2,
+      "summary": "既存語彙の再利用、IRI設計、オントロジー設計（RDFS/OWL）、名前付きグラフと出所、モデリングパターンを扱う。",
+      "topics": [
+        { "id": "vocab-reuse", "label": "既存語彙の再利用", "description": "schema.org・Dublin Core・SKOS・FOAF・PROV等の再利用と、生命科学系語彙の探し方。" },
+        { "id": "ontology-design", "label": "オントロジー設計（RDFS/OWL）", "description": "クラス・プロパティ階層、ドメイン/レンジ、OWLの表現力と使いどころ。" },
+        { "id": "iri-design", "label": "IRI設計と永続性", "description": "意味のあるIRI設計、PURL/w3id、バージョニング、ハッシュ vs スラッシュ。" },
+        { "id": "named-graphs", "label": "名前付きグラフと出所", "description": "クアッド、データセット分割、グラフ単位の出所・更新管理。" },
+        { "id": "modeling-patterns", "label": "モデリングパターン", "description": "n項関係、リイフィケーション、RDF-star、品質の良い設計の型と避けるべきアンチパターン。" }
+      ],
+      "tools": ["Protégé", "WebVOWL", "SKOS", "OWL", "RDF-star", "PROV-O"],
+      "challenges": ["語彙の乱立と相互運用", "IRIの陳腐化", "過剰なオントロジー設計"]
+    },
+    {
+      "slug": "build",
+      "title": "作る：データ投入とストアの構築",
+      "lifecycleStage": "create",
+      "order": 3,
+      "summary": "シリアライゼーション、バルクロード、ストアのセットアップ、投入時検証、データセット/グラフ設計の実務。",
+      "topics": [
+        { "id": "serialization", "label": "シリアライゼーション", "description": "Turtle・N-Triples・N-Quads・JSON-LD・RDFa の特徴と使い分け。" },
+        { "id": "bulk-load", "label": "バルクロード", "description": "大量トリプルの高速投入、各ストアのローダ、分割・並列・再開戦略。" },
+        { "id": "store-setup", "label": "ストアのセットアップ", "description": "トリプルストアの初期設定、リポジトリ/データセット作成、永続化とバックアップ。" },
+        { "id": "validation-on-ingest", "label": "投入時の検証", "description": "構文検証、SHACL/ShExによる形状検証、取り込み前のクレンジング。" },
+        { "id": "datasets-graphs", "label": "データセット/グラフ設計", "description": "グラフ分割粒度、デフォルトグラフ、メタデータグラフの置き方。" }
+      ],
+      "tools": ["Turtle", "JSON-LD", "N-Triples", "riot (Jena)", "Oxigraph", "GraphDB Workbench"],
+      "challenges": ["巨大ダンプの投入時間", "文字コード/正規化", "失敗時のリカバリ"]
+    },
+    {
+      "slug": "query",
+      "title": "使う：SPARQLとデータ活用",
+      "lifecycleStage": "use",
+      "order": 4,
+      "summary": "SPARQL 1.1の基礎から応用、更新、フェデレーション、推論、エンドポイント/API公開までを実例で学ぶ。",
+      "topics": [
+        { "id": "sparql-basics", "label": "SPARQL基礎", "description": "SELECT/CONSTRUCT/ASK/DESCRIBE、基本グラフパターン、FILTER、OPTIONAL。" },
+        { "id": "sparql-advanced", "label": "SPARQL応用", "description": "プロパティパス、サブクエリ、集約、BIND/VALUES、GROUP BY、名前付きグラフ問い合わせ。" },
+        { "id": "sparql-update", "label": "SPARQL Update", "description": "INSERT/DELETE/LOAD/CLEAR と更新時の注意点・原子性。" },
+        { "id": "federation", "label": "フェデレーション", "description": "SERVICE句による横断検索、分散エンドポイント、性能と落とし穴。" },
+        { "id": "reasoning", "label": "推論", "description": "RDFS/OWL推論、前向き/後向き、マテリアライズの利害得失。" },
+        { "id": "endpoints-apis", "label": "エンドポイントとAPI", "description": "SPARQLエンドポイント公開、コンテンツネゴシエーション、Linked Data Fragments。" }
+      ],
+      "tools": ["SPARQL 1.1", "YASGUI", "Comunica", "Linked Data Fragments"],
+      "challenges": ["重いクエリの暴走", "フェデレーションの不安定さ", "推論コスト"]
+    },
+    {
+      "slug": "optimize",
+      "title": "最適化：性能とスケール",
+      "lifecycleStage": "optimize",
+      "order": 5,
+      "summary": "インデックス戦略、クエリ最適化、ロード性能、キャッシュ、分散・スケール、ベンチマークの実務。",
+      "topics": [
+        { "id": "indexing", "label": "インデックス戦略", "description": "トリプル/クアッドの多重インデックス（SPO,POS,OSP等）と選択性。" },
+        { "id": "query-opt", "label": "クエリ最適化", "description": "実行計画、結合順序、選択性推定、アンチパターンの書き換え。" },
+        { "id": "bulk-perf", "label": "ロード性能", "description": "大規模ロードのチューニング、トランザクション粒度、推論オフ投入。" },
+        { "id": "caching", "label": "キャッシュ/マテリアライズ", "description": "結果キャッシュ、推論のマテリアライズ、事前計算ビュー。" },
+        { "id": "hardware-scaling", "label": "ハードウェアとスケール", "description": "メモリ/ディスク設計、レプリケーション、シャーディング、クラスタ構成。" },
+        { "id": "benchmarking", "label": "ベンチマーク", "description": "BSBM・LUBM・WatDiv等の使い方と、現実データでの計測の重要性。" }
+      ],
+      "tools": ["BSBM", "LUBM", "WatDiv", "EXPLAIN/実行計画", "QLever"],
+      "challenges": ["性能の再現性", "推論とのトレードオフ", "スケールアウトの難しさ"]
+    },
+    {
+      "slug": "pipeline",
+      "title": "パイプライン：自動化と統合",
+      "lifecycleStage": "pipeline",
+      "order": 6,
+      "summary": "RDB/CSVからのRDF化、取り込みオーケストレーション、SHACL検証、出所追跡、CI/バージョニング、FAIR公開。",
+      "topics": [
+        { "id": "etl-mapping", "label": "RDF化マッピング", "description": "R2RML/RMLによる非RDFデータのRDF化、マッピング設計と保守。" },
+        { "id": "ingestion-pipeline", "label": "取り込みパイプライン", "description": "抽出→変換→検証→ロードの自動化とオーケストレーション。" },
+        { "id": "shacl-validation", "label": "SHACL/ShEx検証", "description": "形状制約による品質ゲート、CIへの組み込み、エラーレポート。" },
+        { "id": "provenance", "label": "出所追跡（PROV）", "description": "PROV-Oでの来歴記録、再現性、データセットのバージョン表現。" },
+        { "id": "ci-versioning", "label": "CIとバージョニング", "description": "RDFの差分・テスト・継続的検証、Gitとの連携。" },
+        { "id": "fair", "label": "FAIRと公開", "description": "FAIR原則、メタデータ、ライセンス、永続識別子での公開。" }
+      ],
+      "tools": ["RML", "R2RML", "morph-kgc", "SHACL", "ShEx", "PROV-O", "Apache Airflow"],
+      "challenges": ["マッピングの保守コスト", "品質ゲートの設計", "再現性の担保"]
+    },
+    {
+      "slug": "challenges",
+      "title": "課題：落とし穴と未解決問題",
+      "lifecycleStage": "challenge",
+      "order": 7,
+      "summary": "スケール限界、識別子と同一性、スキーマ進化、ツール成熟度、性能の落とし穴、データ品質、組織導入の壁。",
+      "topics": [
+        { "id": "scaling-limits", "label": "スケール限界", "description": "数十億トリプル超での現実的な限界と回避策。" },
+        { "id": "identifier-mgmt", "label": "識別子と同一性", "description": "owl:sameAs の濫用問題、エンティティ解決、共参照管理。" },
+        { "id": "schema-evolution", "label": "スキーマ進化", "description": "語彙・オントロジーの変更管理、後方互換、移行戦略。" },
+        { "id": "tooling-maturity", "label": "ツールの成熟度", "description": "デバッグ・可視化・運用ツールの不足と現場の工夫。" },
+        { "id": "perf-pitfalls", "label": "性能の落とし穴", "description": "暴走クエリ、推論爆発、フェデレーション遅延などの典型例。" },
+        { "id": "data-quality", "label": "データ品質", "description": "リンク切れ、重複、語彙ミスマッチ、継続的な品質監視。" },
+        { "id": "adoption", "label": "組織導入の壁", "description": "人材・学習コスト・既存システムとの統合・経営説得。" }
+      ],
+      "tools": [],
+      "challenges": ["未解決の運用問題", "ベストプラクティスの不在", "知見の散逸"]
+    },
+    {
+      "slug": "meta",
+      "title": "メタ：この教科書自身のRDFオントロジー",
+      "lifecycleStage": "meta",
+      "order": 8,
+      "summary": "本書の構造をRDFで表現したオントロジーと、参加者の生の声（Contribution）の知識モデル、拡張方法を説明する。",
+      "topics": [
+        { "id": "self-ontology", "label": "本書のオントロジー", "description": "Chapter/Topic/Concept/Tool/Challenge/Contribution クラスと関係の定義。" },
+        { "id": "contribution-model", "label": "生の声の知識モデル", "description": "Contributionの属性（出所・対象章・状態・トピック）と統合フロー。" },
+        { "id": "how-to-extend", "label": "拡張方法とハッカソンの流れ", "description": "ボトムアップ（声→章立て）とトップダウン（本→修正）の運用手順。" }
+      ],
+      "tools": ["RDFS", "OWL", "SKOS", "PROV-O"],
+      "challenges": ["構造の陳腐化", "粒度の決定", "貢献の品質管理"]
+    }
+  ]
+}
