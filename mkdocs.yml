@@ -84,6 +84,8 @@ nav:
       - "課題：落とし穴と未解決問題": textbook/challenges.md
     - "メタ":
       - "メタ：この教科書自身のRDFオントロジー": textbook/meta.md
+    - "現場の声":
+      - "現場の生の声：会場で集まった経験談": textbook/voices.md
   - オントロジーと知識グラフ: ontology.md
   - BioHackathon 資料:
     - BioHackathon とは: chapters/01-introduction.md

@@ -31,6 +31,10 @@
     {
       "id": "meta",
       "label": "メタ"
+    },
+    {
+      "id": "voices",
+      "label": "現場の声"
     }
   ],
   "chapters": [
@@ -746,6 +750,79 @@
         "shacl-validation",
         "iri-design",
         "schema-evolution",
+        "data-quality"
+      ]
+    },
+    {
+      "slug": "voices",
+      "title": "現場の生の声：会場で集まった経験談",
+      "lifecycleStage": "voices",
+      "order": 9,
+      "summary": "BioHackathon 会場で参加者から集まった、データベースを作る・使うときの困難・知見・アドバイスの生の声を、本書の各章に対応づけて収録する。",
+      "topics": [
+        {
+          "id": "voices-modeling",
+          "label": "設計・識別子の声",
+          "description": "テーブル/スキーマ設計、識別子と参照リンクの張り方に関する経験談。"
+        },
+        {
+          "id": "voices-query",
+          "label": "探索・クエリの声",
+          "description": "データ構造の把握、SPARQLの書き方、横断検索、テンプレート化の経験談。"
+        },
+        {
+          "id": "voices-performance",
+          "label": "性能・スケールの声",
+          "description": "プロパティパス爆発、応答の遅さ、ベンチマーク環境に関する経験談。"
+        },
+        {
+          "id": "voices-operation",
+          "label": "運用・長期保守の声",
+          "description": "オントロジーの陳腐化、要件定義、表記揺れ、可読性など運用課題の経験談。"
+        },
+        {
+          "id": "voices-access",
+          "label": "公開・アクセスの声",
+          "description": "API・スクリプトによる収集、手軽な公開ツールに関する経験談。"
+        },
+        {
+          "id": "voices-engagement",
+          "label": "参加を促す工夫の声",
+          "description": "アンケート協力を楽しくする工夫と、このアプリ自体の作り方の声。"
+        }
+      ],
+      "tools": [
+        "Virtuoso",
+        "RDF-portal",
+        "RDF-config",
+        "TogoDB",
+        "Allie"
+      ],
+      "challenges": [
+        "生の声の散逸",
+        "文脈の欠落",
+        "経験の再利用"
+      ],
+      "keyConcepts": [
+        {
+          "label": "生の声（体験談）",
+          "description": "会場の参加者がその場で投稿した、データベースを作る・使うときの困難・知見・アドバイス。本書の各章に対応づけて再利用する。"
+        },
+        {
+          "label": "章への対応づけ",
+          "description": "各体験談を、それが最も関係する既存章・トピックに紐づけ、抽象的な解説と現場の一次体験を往復できるようにする設計。"
+        }
+      ],
+      "relatedTopicIds": [
+        "modeling-patterns",
+        "iri-design",
+        "sparql-basics",
+        "federation",
+        "query-opt",
+        "schema-evolution",
+        "adoption",
+        "endpoints-apis",
+        "contribution-model",
         "data-quality"
       ]
     }

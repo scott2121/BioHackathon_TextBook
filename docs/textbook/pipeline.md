@@ -80,7 +80,7 @@ with DAG("rdf_ingest", start_date=datetime(2026, 1, 1),
 
 **よくある落とし穴**: 検証をロード後に回すと、不正データが本番ストアに入ってから気づくことになる。検証は必ずロードの**前段**に置く（投入時検証は [投入時の検証](build.md) も参照）。
 
-## SHACL/ShEx検証（shacl-validation）
+## SHACL/ShEx検証（shacl-validation） {#shacl-validation}
 
 **SHACL**（W3C勧告）は形状（Shape）でRDFグラフの構造制約を宣言的に記述し、合否レポート（`sh:ValidationReport`）を返す品質ゲートです。**ShEx** は同種の目的の別言語で、簡潔な独自構文を持ちます。生命科学では Wikidata や FAIR データ検証で両者とも使われます。
 
@@ -171,7 +171,7 @@ diff old.nt new.nt   # 意味のある差分だけが出る
 
 **よくある落とし穴**: 巨大ダンプ（数百MB超）をそのままGit追跡するとリポジトリが肥大化する。生成物はCIで作り、Git LFSや成果物ストレージに置き、リポジトリにはマッピングと形状だけを置きます。
 
-## FAIRと公開（fair）
+## FAIRと公開（fair） {#fair}
 
 **FAIR原則**は Findable（見つけられる）・Accessible（アクセスできる）・Interoperable（相互運用できる）・Reusable（再利用できる）の頭字語で、研究データ公開の事実上の標準です。RDF/Linked Data はこの原則と相性が良く、パイプラインの最終段はFAIRな公開に着地させます。
 

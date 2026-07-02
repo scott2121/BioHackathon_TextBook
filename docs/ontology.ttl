@@ -98,6 +98,9 @@ tbr:stage-challenge a tb:LifecycleStage;
 tbr:stage-meta a tb:LifecycleStage;
     rdfs:label "メタ"@ja;
     tb:order 7.
+tbr:stage-voices a tb:LifecycleStage;
+    rdfs:label "現場の声"@ja;
+    tb:order 8.
 tbr:tool-apache-jena a tb:Tool;
     rdfs:label "Apache Jena".
 tbr:tool-eclipse-rdf4j a tb:Tool;
@@ -168,6 +171,14 @@ tbr:tool-apache-airflow a tb:Tool;
     rdfs:label "Apache Airflow".
 tbr:tool-rdfs a tb:Tool;
     rdfs:label "RDFS".
+tbr:tool-rdf-portal a tb:Tool;
+    rdfs:label "RDF-portal".
+tbr:tool-rdf-config a tb:Tool;
+    rdfs:label "RDF-config".
+tbr:tool-togodb a tb:Tool;
+    rdfs:label "TogoDB".
+tbr:tool-allie a tb:Tool;
+    rdfs:label "Allie".
 tbr:ch-intro a tb:Chapter;
     rdfs:label "はじめに：RDFとRDFデータベースとは"@ja;
     tb:slug "intro";
@@ -863,3 +874,67 @@ tbr:concept-meta-5 a tb:Concept;
     tb:definedIn tbr:ch-meta.
 tbr:ch-meta tb:introducesConcept tbr:concept-meta-5;
     tb:relatesTo tbr:tp-ontology-design, tbr:tp-vocab-reuse, tbr:tp-named-graphs, tbr:tp-provenance, tbr:tp-shacl-validation, tbr:tp-iri-design, tbr:tp-schema-evolution, tbr:tp-data-quality.
+tbr:ch-voices a tb:Chapter;
+    rdfs:label "現場の生の声：会場で集まった経験談"@ja;
+    tb:slug "voices";
+    tb:order 9;
+    dcterms:abstract "BioHackathon 会場で参加者から集まった、データベースを作る・使うときの困難・知見・アドバイスの生の声を、本書の各章に対応づけて収録する。"@ja;
+    tb:markdownFile "docs/textbook/voices.md";
+    tb:lifecycleStage tbr:stage-voices.
+tbr:tp-voices-modeling a tb:Topic;
+    rdfs:label "設計・識別子の声"@ja;
+    rdfs:comment "テーブル/スキーマ設計、識別子と参照リンクの張り方に関する経験談。"@ja;
+    tb:partOfChapter tbr:ch-voices;
+    tb:order 43.
+tbr:ch-voices tb:covers tbr:tp-voices-modeling.
+tbr:tp-voices-query a tb:Topic;
+    rdfs:label "探索・クエリの声"@ja;
+    rdfs:comment "データ構造の把握、SPARQLの書き方、横断検索、テンプレート化の経験談。"@ja;
+    tb:partOfChapter tbr:ch-voices;
+    tb:order 44.
+tbr:ch-voices tb:covers tbr:tp-voices-query.
+tbr:tp-voices-performance a tb:Topic;
+    rdfs:label "性能・スケールの声"@ja;
+    rdfs:comment "プロパティパス爆発、応答の遅さ、ベンチマーク環境に関する経験談。"@ja;
+    tb:partOfChapter tbr:ch-voices;
+    tb:order 45.
+tbr:ch-voices tb:covers tbr:tp-voices-performance.
+tbr:tp-voices-operation a tb:Topic;
+    rdfs:label "運用・長期保守の声"@ja;
+    rdfs:comment "オントロジーの陳腐化、要件定義、表記揺れ、可読性など運用課題の経験談。"@ja;
+    tb:partOfChapter tbr:ch-voices;
+    tb:order 46.
+tbr:ch-voices tb:covers tbr:tp-voices-operation.
+tbr:tp-voices-access a tb:Topic;
+    rdfs:label "公開・アクセスの声"@ja;
+    rdfs:comment "API・スクリプトによる収集、手軽な公開ツールに関する経験談。"@ja;
+    tb:partOfChapter tbr:ch-voices;
+    tb:order 47.
+tbr:ch-voices tb:covers tbr:tp-voices-access.
+tbr:tp-voices-engagement a tb:Topic;
+    rdfs:label "参加を促す工夫の声"@ja;
+    rdfs:comment "アンケート協力を楽しくする工夫と、このアプリ自体の作り方の声。"@ja;
+    tb:partOfChapter tbr:ch-voices;
+    tb:order 48.
+tbr:ch-voices tb:covers tbr:tp-voices-engagement;
+    tb:mentionsTool tbr:tool-virtuoso, tbr:tool-rdf-portal, tbr:tool-rdf-config, tbr:tool-togodb, tbr:tool-allie.
+tbr:chal-voices-0 a tb:Challenge;
+    rdfs:label "生の声の散逸"@ja.
+tbr:ch-voices tb:addressesChallenge tbr:chal-voices-0.
+tbr:chal-voices-1 a tb:Challenge;
+    rdfs:label "文脈の欠落"@ja.
+tbr:ch-voices tb:addressesChallenge tbr:chal-voices-1.
+tbr:chal-voices-2 a tb:Challenge;
+    rdfs:label "経験の再利用"@ja.
+tbr:ch-voices tb:addressesChallenge tbr:chal-voices-2.
+tbr:concept-voices-0 a tb:Concept;
+    rdfs:label "生の声（体験談）"@ja;
+    rdfs:comment "会場の参加者がその場で投稿した、データベースを作る・使うときの困難・知見・アドバイス。本書の各章に対応づけて再利用する。"@ja;
+    tb:definedIn tbr:ch-voices.
+tbr:ch-voices tb:introducesConcept tbr:concept-voices-0.
+tbr:concept-voices-1 a tb:Concept;
+    rdfs:label "章への対応づけ"@ja;
+    rdfs:comment "各体験談を、それが最も関係する既存章・トピックに紐づけ、抽象的な解説と現場の一次体験を往復できるようにする設計。"@ja;
+    tb:definedIn tbr:ch-voices.
+tbr:ch-voices tb:introducesConcept tbr:concept-voices-1;
+    tb:relatesTo tbr:tp-modeling-patterns, tbr:tp-iri-design, tbr:tp-sparql-basics, tbr:tp-federation, tbr:tp-query-opt, tbr:tp-schema-evolution, tbr:tp-adoption, tbr:tp-endpoints-apis, tbr:tp-contribution-model, tbr:tp-data-quality.
