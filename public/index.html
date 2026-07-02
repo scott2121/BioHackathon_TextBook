@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>みんなの知見をいきものにして放とう</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <a class="logo-link" href="https://github.com/dbcls/bh26.6/wiki" target="_blank" rel="noopener noreferrer" aria-label="BioHackathon 2026 Wikiを開く">
+          <img class="logo-image" src="/biohackathon-2026-logo.png" alt="BioHackathon 2026" />
+        </a>
+        <div class="brand-text">
+          <p>データベースを使う・作るときの経験を書くと、選んだ生きものが動き出して住みつきます</p>
+        </div>
+      </div>
+      <div class="actions">
+        <span id="live" class="live live-off" title="ライブ接続の状態">● オフライン</span>
+        <span id="count" class="count" title="いま住んでいるいきもの">0 ひき</span>
+        <button id="btn-table" class="btn ghost">📋 回答一覧</button>
+        <button id="btn-add" class="btn primary">＋ いきものを放つ</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage" aria-label="生態系">
+      <div class="bg-sky" aria-hidden="true"></div>
+      <div class="bg-ground" aria-hidden="true"></div>
+      <div id="ecosystem" class="ecosystem"></div>
+      <div id="empty" class="empty hidden">
+        <p>まだ誰も住んでいません。</p>
+        <p class="empty-sub">「＋ いきものを放つ」から最初の一匹を放しましょう。</p>
+      </div>
+      <div id="hint" class="stage-hint">いきものをクリックすると、誰が放ったか分かります</div>
+    </main>
+
+    <!-- 投稿フォーム -->
+    <div id="form-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="いきものを放つ">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>🐾 いきものを放つ</h2>
+          <button id="form-close" class="icon-btn" aria-label="閉じる">✕</button>
+        </div>
+        <form id="entry-form" class="entry-form" autocomplete="off">
+          <label class="field">
+            <span class="field-label">ニックネーム<span class="opt">（だれが書いたか）</span></span>
+            <input id="ef-nick" type="text" maxlength="40" placeholder="例：ライオン丸" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">答えるテーマ</span>
+            <select id="ef-question-type">
+              <option value="challenge">困難と解決</option>
+              <option value="useful">役立った経験</option>
+              <option value="advice">おすすめ・アドバイス</option>
+            </select>
+            <span class="field-help">データベースを使う・作るときの経験について教えてください。</span>
+          </label>
+
+          <label class="field">
+            <span id="ef-q1-label" class="field-label">① データベースを使う・作るときに、どんな困難がありましたか？ <em class="req">必須</em></span>
+            <textarea id="ef-diff" rows="6" maxlength="2000" placeholder="つまずいたこと・うまくいかなかったことを書いてください" required></textarea>
+          </label>
+
+          <label class="field">
+            <span id="ef-q2-label" class="field-label">② その困難をどうやって解決しましたか？ <em class="req">必須</em></span>
+            <textarea id="ef-sol" rows="6" maxlength="2000" placeholder="工夫したこと・効いた対処を書いてください" required></textarea>
+          </label>
+
+          <div class="field">
+            <span class="field-label">③ すきな生きものを選ぶ <em class="req">必須</em><span class="opt">（Wikispecies / Wikipedia）</span></span>
+            <div class="species-pick">
+              <div class="sp-search-row">
+                <input id="sp-search" type="text" role="combobox" aria-autocomplete="list" aria-controls="sp-results" aria-expanded="false" placeholder="学名で検索、または Wikipedia / Wikispecies のURLを貼り付け" />
+                <button type="button" id="sp-random" class="btn ghost sp-random">🎲 ランダム</button>
+              </div>
+              <div class="sp-help">学名で検索するか、Wikipedia / Wikispecies のページURLを貼り付けてください（ページ右上のメイン画像を使います）。</div>
+              <div id="sp-results" class="sp-results hidden" role="listbox" aria-label="生きものの検索候補"></div>
+            </div>
+            <div id="sp-selected" class="sp-selected hidden"></div>
+          </div>
+
+          <div class="form-foot">
+            <span id="ef-error" class="ef-error"></span>
+            <button type="submit" id="ef-submit" class="btn primary big">この生きものを放つ →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 回答一覧テーブル -->
+    <aside id="table-panel" class="table-panel hidden" aria-label="回答一覧">
+      <div class="table-head">
+        <h2>📋 回答一覧 <span id="table-count" class="count"></span></h2>
+        <div class="table-head-actions">
+          <button id="table-export" class="btn ghost" type="button">⬇️ CSV</button>
+          <button id="table-close" class="icon-btn" aria-label="閉じる">✕</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="answers">
+          <thead>
+            <tr>
+              <th class="c-creature">いきもの</th>
+              <th class="c-nick">ニックネーム</th>
+              <th>① 回答</th>
+              <th>② 回答</th>
+              <th class="c-time">時刻</th>
+              <th class="c-actions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </aside>
+
+    <!-- いきものポップアップ -->
+    <div id="popup" class="popup hidden" role="dialog" aria-label="いきものの情報"></div>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="gif-jobs" class="gif-jobs hidden" role="status" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

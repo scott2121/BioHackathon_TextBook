@@ -7,3 +7,14 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Node (ライブ・コンソール)
+node_modules/
+*.log
+data/comments.json.tmp
+data/entries.json.tmp
+content/ontology.ttl
+.DS_Store
+
+# 生成された生き物GIF（codex image_gen, ランタイム成果物）
+public/creatures/

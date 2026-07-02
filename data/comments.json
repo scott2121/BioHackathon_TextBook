@@ -1,0 +1,54 @@
+{
+  "comments": [
+    {
+      "id": "c1",
+      "author": "会場の参加者A",
+      "chapterSlug": "build",
+      "topicId": "bulk-load",
+      "text": "Jena Fusekiに数千万トリプルを入れるとき、INSERT DATA をHTTPで1件ずつ送ると激遅でした。tdb2.tdbloader（あるいは tdb2.xloader）でオフラインロードしたら桁違いに速かったです。投入中は推論をオフにしておくのも効きました。",
+      "status": "integrated",
+      "createdAt": "2026-06-30T09:00:00.000Z",
+      "integratedAt": "2026-06-30T04:14:18.412Z"
+    },
+    {
+      "id": "c2",
+      "author": "会場の参加者B",
+      "chapterSlug": "query",
+      "topicId": "federation",
+      "text": "SERVICE句のフェデレーションで、リモートのエンドポイントが落ちると全体がタイムアウトしてハマりました。SILENT を付けて握りつぶすか、よく使うリモート結果はローカルに事前マテリアライズしておくと安定しました。",
+      "status": "integrated",
+      "createdAt": "2026-06-30T04:15:41.896Z",
+      "integratedAt": "2026-06-30T04:35:30.434Z"
+    },
+    {
+      "id": "c3",
+      "author": "会場の参加者C",
+      "chapterSlug": "optimize",
+      "topicId": "query-opt",
+      "text": "プロパティパスの * を多用したら結合が爆発して激遅に。中間の候補を VALUES で固定してから辿るようにしたら桁違いに速くなりました。",
+      "status": "raw",
+      "createdAt": "2026-06-30T04:15:41.934Z",
+      "integratedAt": null
+    },
+    {
+      "id": "c4",
+      "author": "会場の参加者D",
+      "chapterSlug": "query",
+      "topicId": "sparql-advanced",
+      "text": "プロパティパスの + とサブクエリを併用したら直積でメモリ爆発しました。サブクエリを先に評価させて件数を絞ると安定します。キーワード:直積デカルト。",
+      "status": "integrated",
+      "createdAt": "2026-06-30T04:25:54.009Z",
+      "integratedAt": "2026-06-30T04:37:17.986Z"
+    },
+    {
+      "id": "c5",
+      "author": "永積",
+      "chapterSlug": "query",
+      "topicId": null,
+      "text": "SPARQLを書くときはコピペを使うと構造を間違えなくていい、初めて使う時はかなり大変なのでRDF-configというツールを使いサンプルのクエリを作った上で合わせていくといい",
+      "status": "raw",
+      "createdAt": "2026-06-30T04:43:44.994Z",
+      "integratedAt": null
+    }
+  ]
+}

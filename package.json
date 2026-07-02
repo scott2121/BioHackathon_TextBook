@@ -1,0 +1,24 @@
+{
+  "name": "rdf-textbook-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RDFデータベース実践教科書のライブ版。会場の生の声をその場でRDFオントロジー駆動の教科書に統合する。",
+  "scripts": {
+    "start": "node server.js",
+    "console": "node server.js",
+    "dev": "node server.js",
+    "build:ontology": "node bin/build-ontology.js",
+    "build:docs": "node bin/build-docs.js",
+    "docs:serve": "mkdocs serve -a 0.0.0.0:8000"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "express": "^4.21.2",
+    "markdown-it": "^14.1.0",
+    "n3": "^1.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
