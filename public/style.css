@@ -91,7 +91,7 @@ body {
   background-color: var(--sky-bot);
   background-image:
     linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(28,79,42,0.08)),
-    url("/assets/ecosystem-nature-bg.jpg");
+    url("assets/ecosystem-nature-bg.jpg");
   background-position: center center;
   background-size: cover;
   transform: scale(1.01);
@@ -382,3 +382,9 @@ textarea.table-input { min-width: 190px; resize: vertical; line-height: 1.45; }
   table.answers thead th:nth-child(5) { display: none; }
   .gif-jobs { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
 }
+
+/* ---------- static snapshot (GitHub Pages export) ----------
+   Read-only exhibit: no submitting, no editing, no per-creature tuning. */
+body.static-snapshot #btn-add,
+body.static-snapshot .c-actions,
+body.static-snapshot .creature-controls { display: none; }

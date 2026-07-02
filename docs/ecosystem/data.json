@@ -1,0 +1,745 @@
+{
+  "engine": "static",
+  "gif": false,
+  "entries": [
+    {
+      "id": "e1",
+      "nickname": "猫",
+      "difficulty": "Wikipediaのベンチマークがあったのでテストしようと思ったらEndpointが廃止されてた。",
+      "solution": "virtuosoでDBを立ち上げるしかなく、途方に暮れた",
+      "species": {
+        "title": "Panthera leo",
+        "label": "Panthera leo",
+        "pageUrl": "https://species.wikimedia.org/wiki/Panthera_leo",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.8,
+        "turniness": 0.3,
+        "verticalBias": -0.8,
+        "flap": 0.4,
+        "wobble": 0.3,
+        "bob": 0.6,
+        "scale": 1.25,
+        "persona": "堂々と練り歩く",
+        "source": "heuristic",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.25,
+        "y": 0.82
+      },
+      "createdAt": "2026-06-30T09:00:00.000Z",
+      "gifUrl": "./creatures/e1.gif",
+      "gifStatus": "ready"
+    },
+    {
+      "id": "e2",
+      "nickname": "ぶんぶん",
+      "difficulty": "複数のDBを横断して検索したいときにクエリが長くなるので嫌だなと思った。",
+      "solution": "RDF-portalで適切なEndpointを選べば横断検索すぐできる",
+      "species": {
+        "title": "Apis mellifera",
+        "label": "Apis mellifera",
+        "pageUrl": "https://species.wikimedia.org/wiki/Apis_mellifera",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Honeybee_landing_on_milkthistle02.jpg"
+      },
+      "creature": {
+        "archetype": "flyer",
+        "speed": 1.2,
+        "turniness": 0.9,
+        "verticalBias": 0.4,
+        "flap": 1,
+        "wobble": 0.2,
+        "bob": 0.6,
+        "scale": 0.8,
+        "persona": "せわしなく飛び回る",
+        "source": "heuristic"
+      },
+      "spawn": {
+        "x": 0.55,
+        "y": 0.3
+      },
+      "createdAt": "2026-06-30T09:05:00.000Z",
+      "gifUrl": "./creatures/e2.gif",
+      "gifStatus": "ready"
+    },
+    {
+      "id": "e3",
+      "nickname": "ひらり",
+      "difficulty": "プロパティパスの * を多用したら結合が爆発して激遅に。クエリが返ってこなくなりました。",
+      "solution": "中間の候補を VALUES で固定してから辿るようにしたら桁違いに速くなりました。",
+      "species": {
+        "title": "Danaus plexippus",
+        "label": "Danaus plexippus",
+        "pageUrl": "https://species.wikimedia.org/wiki/Danaus_plexippus",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Danaus_plexippus_MHNT.jpg"
+      },
+      "creature": {
+        "archetype": "flyer",
+        "speed": 0.9,
+        "turniness": 0.8,
+        "verticalBias": 0.6,
+        "flap": 0.9,
+        "wobble": 0.25,
+        "bob": 0.6,
+        "scale": 0.65,
+        "persona": "ひらひら舞う",
+        "source": "heuristic",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.8,
+        "y": 0.25
+      },
+      "createdAt": "2026-06-30T09:10:00.000Z",
+      "gifUrl": "./creatures/e3.gif",
+      "gifStatus": "ready"
+    },
+    {
+      "id": "e4",
+      "nickname": "NGZ",
+      "difficulty": "SPARQLでRDFからデータが取れることがわかったが、構造が全くわからなかった。",
+      "solution": "RDF-configで適当なクエリを作り、そのクエリに情報を付け足す形で実際に問い合わせながら学んだ。",
+      "species": {
+        "title": "Psychodomorpha",
+        "label": "Psychodomorpha",
+        "pageUrl": "https://species.wikimedia.org/wiki/Psychodomorpha",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Clogmia_Albipunctata_or_moth_fly.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.2,
+        "turniness": 0.4,
+        "verticalBias": -0.9,
+        "flap": 0.4,
+        "wobble": 0.3,
+        "bob": 0.4,
+        "scale": 0.5,
+        "persona": "",
+        "source": "heuristic",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.648,
+        "y": 0.5
+      },
+      "createdAt": "2026-06-30T08:43:22.123Z",
+      "gifStatus": "ready",
+      "gifError": null,
+      "gifStartedAt": "2026-06-30T08:55:07.325Z",
+      "gifUrl": "./creatures/e4.gif",
+      "gifCompletedAt": "2026-06-30T08:57:49.602Z"
+    },
+    {
+      "id": "e5",
+      "nickname": "ややまも",
+      "difficulty": "RDFデータの文字列には \"二重引用符だけ\" と \"言語タグ\"@ja があって検索するときには区別されてしまう。",
+      "solution": "STR() 関数を使うと、どちらにもマッチできる。",
+      "species": {
+        "title": "Bufo bufo",
+        "label": "Bufo bufo",
+        "pageUrl": "https://species.wikimedia.org/wiki/Bufo_bufo",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Common_Toad_%28Bufo_bufo%29.jpg"
+      },
+      "creature": {
+        "archetype": "hopper",
+        "speed": 0.7,
+        "turniness": 0.5,
+        "verticalBias": -0.6,
+        "flap": 0.3,
+        "wobble": 0.2,
+        "bob": 0.9,
+        "scale": 1,
+        "persona": "",
+        "source": "heuristic"
+      },
+      "spawn": {
+        "x": 0.785,
+        "y": 0.5
+      },
+      "createdAt": "2026-06-30T09:46:48.293Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-06-30T09:46:48.299Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e5.gif",
+      "gifCompletedAt": "2026-06-30T09:50:17.963Z"
+    },
+    {
+      "id": "e6",
+      "nickname": "🐶",
+      "difficulty": "エクセルのようなスプレッドシートの検索では見つけにくい、複雑な条件で絞り込める。",
+      "solution": "dAMDの脂質輸送不全に関わる遺伝子のうち、眼科既存薬が制御するパスウェイと交差するものを特定する、というような検索が明確なクエリで表せる。",
+      "species": {
+        "title": "Canis familiaris",
+        "label": "Canis familiaris",
+        "pageUrl": "https://species.wikimedia.org/wiki/Canis_familiaris",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Indian_pariah_dog_-%27Shanu%27_in_village_Ghel%2C_District_Fatehgarh_Sahib%2C_Punjab.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.75,
+        "turniness": 0.55,
+        "verticalBias": -0.9,
+        "flap": 0.35,
+        "wobble": 0.25,
+        "bob": 0.45,
+        "scale": 1.1,
+        "persona": "好奇心旺盛にトコトコ駆ける",
+        "source": "ai"
+      },
+      "spawn": {
+        "x": 0.122,
+        "y": 0.5
+      },
+      "createdAt": "2026-06-30T10:05:09.625Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-06-30T10:05:09.631Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e6.gif",
+      "gifCompletedAt": "2026-06-30T10:07:58.594Z"
+    },
+    {
+      "id": "e7",
+      "nickname": "だいすけ",
+      "questionType": "challenge",
+      "difficulty": "・データが汚い\n・フォーマットに従わないデータが多い",
+      "solution": "・バリデーションツールを開発する\n・正規化ツールを作る",
+      "species": {
+        "title": "Ornithorhynchus anatinus",
+        "label": "Ornithorhynchus anatinus",
+        "pageUrl": "https://species.wikimedia.org/wiki/Ornithorhynchus_anatinus",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.3,
+        "turniness": 0.2,
+        "verticalBias": -0.8,
+        "flap": 0.8,
+        "wobble": 0.2,
+        "bob": 0.18,
+        "scale": 1.4,
+        "persona": "のそのそ四足で歩く",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.259,
+        "y": 0.5
+      },
+      "createdAt": "2026-06-30T14:25:39.114Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-06-30T14:25:39.145Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e7-walk.gif",
+      "gifCompletedAt": "2026-06-30T14:28:23.704Z"
+    },
+    {
+      "id": "e8",
+      "nickname": "くまむし",
+      "questionType": "challenge",
+      "difficulty": "何を扱うデータベースか分かりにくい、欲しい情報がデータベースのどこにあるか分かりにくい、RDFのデータモデルが分かりにくいなどなど",
+      "solution": "RDF-configでデータモデルを人間に分かりやすくしてみた。SPARQLを自動生成する機能をMCPから呼び出せるようにしてみた。結局のところ、スキーマ、データベース、データの各要素について説明を書こう！\nDescription is all you need!",
+      "species": {
+        "title": "Eutardigrada",
+        "label": "Eutardigrada",
+        "pageUrl": "https://species.wikimedia.org/wiki/Eutardigrada",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Isohypibius_malawiensis_Paratype.tif"
+      },
+      "creature": {
+        "archetype": "crawler",
+        "speed": 0.2,
+        "turniness": 0.35,
+        "verticalBias": -0.6,
+        "flap": 0.65,
+        "wobble": 0.55,
+        "bob": 0.45,
+        "scale": 0.7,
+        "flipY": true,
+        "persona": "のしのし這う水クマ",
+        "source": "ai",
+        "reverseFacing": true
+      },
+      "spawn": {
+        "x": 0.396,
+        "y": 0.5
+      },
+      "createdAt": "2026-06-30T14:26:35.062Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-06-30T14:26:35.075Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e8.gif",
+      "gifCompletedAt": "2026-06-30T14:29:28.092Z"
+    },
+    {
+      "id": "e9",
+      "nickname": "usausa",
+      "questionType": "challenge",
+      "difficulty": "効率の良いテーブル設計",
+      "solution": "結局失敗して後から気づいて大幅改修したことがあります。",
+      "species": {
+        "title": "Oryctolagus",
+        "label": "Oryctolagus",
+        "pageUrl": "https://species.wikimedia.org/wiki/Oryctolagus",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Kaninchen.jpg"
+      },
+      "creature": {
+        "archetype": "hopper",
+        "speed": 0.75,
+        "turniness": 0.55,
+        "verticalBias": -0.9,
+        "flap": 0.35,
+        "wobble": 0.1,
+        "bob": 0.85,
+        "scale": 0.95,
+        "persona": "ぴょんと跳ねる臆病うさぎ",
+        "source": "ai"
+      },
+      "spawn": {
+        "x": 0.533,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T00:22:36.465Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T00:22:36.473Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e9.gif",
+      "gifCompletedAt": "2026-07-01T00:24:33.823Z"
+    },
+    {
+      "id": "e10",
+      "nickname": "c",
+      "questionType": "challenge",
+      "difficulty": "Webサイト上でクリックするようなインターフェースで使い始めるが、同じ操作を繰り返そうとすると大変になってくる。",
+      "solution": "APIがあれば、それを使う。APIがない場合は、ハックしてスクリプトを書かないといけない。でもそれができれば、スクリプトを回して収集できる。ただし、アクセスする頻度には気をつけるなどしないといけない。",
+      "species": {
+        "title": "Vultur",
+        "label": "Vultur",
+        "pageUrl": "https://species.wikimedia.org/wiki/Vultur",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Colca-condor-c03.jpg"
+      },
+      "creature": {
+        "archetype": "flyer",
+        "speed": 0.6,
+        "turniness": 0.15,
+        "verticalBias": 1,
+        "flap": 1,
+        "wobble": 0.1,
+        "bob": 0,
+        "scale": 1.6,
+        "reverseFacing": true,
+        "animateWhileGifWaits": true,
+        "persona": "熱気流に乗る悠然たる滑空者",
+        "source": "ai"
+      },
+      "spawn": {
+        "x": 0.67,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T01:29:23.781Z",
+      "gifStatus": "ready",
+      "gifError": null,
+      "gifStartedAt": "2026-07-01T03:10:05.577Z",
+      "gifUrl": "./creatures/e10.gif",
+      "gifCompletedAt": "2026-07-01T03:12:33.928Z"
+    },
+    {
+      "id": "e11",
+      "nickname": "skwsm",
+      "questionType": "advice",
+      "difficulty": "参照リンクを貼るときは、参照先の付随情報については含めないようにする。",
+      "solution": "冗長だし、参照先のデータベースが更新された場合、自分のデータベースにコピーしてきたものと違いが生じることが起きうるため。",
+      "species": {
+        "title": "Regalecus glesne",
+        "label": "Regalecus glesne",
+        "pageUrl": "https://species.wikimedia.org/wiki/Regalecus_glesne",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Regalecus_glesne%2C_Naturhistorisches_Museum_Wien.jpg"
+      },
+      "creature": {
+        "archetype": "swimmer",
+        "speed": 0.2,
+        "turniness": 0.08,
+        "verticalBias": -0.2,
+        "flap": 0.3,
+        "wobble": 0.95,
+        "bob": 0.05,
+        "scale": 1.4,
+        "reverseFacing": true,
+        "persona": "深海をたゆたう銀の帯",
+        "source": "ai"
+      },
+      "spawn": {
+        "x": 0.807,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T04:12:44.007Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T04:12:44.014Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e11.gif",
+      "gifCompletedAt": "2026-07-01T04:17:27.182Z"
+    },
+    {
+      "id": "e12",
+      "nickname": "うみんちゅ",
+      "questionType": "challenge",
+      "difficulty": "SPARQLの文法は分かっていてもデータの内容が分からず書いたクエリが妥当かどうか分からない",
+      "solution": "ドメインの知識を勉強し、詳しい方に確認しながら問合せクエリを組み立てる",
+      "species": {
+        "title": "Cheilinus",
+        "label": "Cheilinus",
+        "pageUrl": "https://species.wikimedia.org/wiki/Cheilinus",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/ReefFish001.jpg"
+      },
+      "creature": {
+        "archetype": "swimmer",
+        "speed": 0.5,
+        "turniness": 0.3,
+        "verticalBias": -0.3,
+        "flap": 0.75,
+        "wobble": 0.45,
+        "bob": 0.1,
+        "scale": 1.15,
+        "reverseFacing": true,
+        "persona": "珊瑚礁をゆったり漂う大型ベラ",
+        "source": "ai"
+      },
+      "spawn": {
+        "x": 0.144,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T04:16:08.943Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T04:16:08.948Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e12-v2.gif",
+      "gifCompletedAt": "2026-07-01T04:33:35.993Z"
+    },
+    {
+      "id": "e13",
+      "nickname": "くまむし",
+      "questionType": "advice",
+      "difficulty": "簡単な表形式のデータベースはTogoDBにアップロードするだけで作ることができます。",
+      "solution": "各行が１エントリになるだけのシンプルなDBで20年前に作られた古いものではありますが、データの一覧、検索、RDF化までついてて欲しい機能が色々標準装備されていること、ダサい見た目も自由にHTML/CSS/JSでカスタマイズできることなど初心者向けにはアリかなと",
+      "species": {
+        "title": "Homo",
+        "label": "Homo",
+        "pageUrl": "https://species.wikimedia.org/wiki/Homo",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Alex_friends.JPG"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.55,
+        "turniness": 0.3,
+        "verticalBias": -1,
+        "flap": 0.35,
+        "wobble": 0.15,
+        "bob": 0.45,
+        "scale": 1.7,
+        "persona": "直立歩行、目的ありげに闊歩",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.281,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T04:20:01.149Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T04:20:01.153Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e13.gif",
+      "gifCompletedAt": "2026-07-01T04:26:25.969Z"
+    },
+    {
+      "id": "e14",
+      "nickname": "といし",
+      "questionType": "challenge",
+      "difficulty": "立ち上げ時にオントロジーを選んだが、１０年経ってデファクトスタンダートが変わってしまった。オントロジーのIDマッピングが提供されておらず、つらい。より良いオントロジーが作られたり、オントロジー開発コミュニティも予算がなくなると更新が止まってしまったりするのでつらい。",
+      "solution": "なんとかマッピングする方法を考えて切り替えるしかない。",
+      "species": {
+        "title": "Lentinula edodes",
+        "label": "Lentinula edodes",
+        "pageUrl": "https://species.wikimedia.org/wiki/Lentinula_edodes",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Shiitakegrowing.jpg"
+      },
+      "creature": {
+        "archetype": "crawler",
+        "speed": 0.2,
+        "turniness": 0.15,
+        "verticalBias": -0.9,
+        "flap": 0,
+        "wobble": 0.12,
+        "bob": 0.08,
+        "scale": 1.75,
+        "persona": "地をじわり這う椎茸",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.418,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T04:26:13.924Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T04:26:13.931Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e14.gif",
+      "gifCompletedAt": "2026-07-01T04:29:10.933Z"
+    },
+    {
+      "id": "e15",
+      "nickname": "ふじさわ",
+      "questionType": "challenge",
+      "difficulty": "新しいデータベースを作り直す際の調査で要件定義、レガシーなシステムの仕様書がない、暗黙知、属人性。",
+      "solution": "調査、ドキュメンテーション、コミュニケーション、AI",
+      "species": {
+        "title": "Spirulina (Turpin)",
+        "label": "Spirulina (Turpin)",
+        "pageUrl": "https://species.wikimedia.org/wiki/Spirulina_(Turpin)",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Spirulina_5.png"
+      },
+      "creature": {
+        "archetype": "floater",
+        "speed": 0.2,
+        "turniness": 0.15,
+        "verticalBias": 1,
+        "flap": 0,
+        "wobble": 0.92,
+        "bob": 0.35,
+        "scale": 1.65,
+        "persona": "らせん状にたゆたう糸",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.555,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T05:40:19.300Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T05:40:19.308Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e15.gif",
+      "gifCompletedAt": "2026-07-01T05:43:08.559Z"
+    },
+    {
+      "id": "e16",
+      "nickname": "ブラック",
+      "questionType": "challenge",
+      "difficulty": "問い合わせをした際の反応の遅さ",
+      "solution": "待つ又はミラーがある場合はそちらを使用してみる",
+      "species": {
+        "title": "Rhincodon typus",
+        "label": "Rhincodon typus",
+        "pageUrl": "https://species.wikimedia.org/wiki/Rhincodon_typus",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Whale_shark_Georgia_aquarium.jpg"
+      },
+      "creature": {
+        "archetype": "swimmer",
+        "speed": 0.3,
+        "turniness": 0.1,
+        "verticalBias": 0.1,
+        "flap": 0.2,
+        "wobble": 0.65,
+        "bob": 0.05,
+        "scale": 2.5,
+        "persona": "悠然と進む海の巨人",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.692,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T08:56:12.816Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T08:56:12.827Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e16.gif",
+      "gifCompletedAt": "2026-07-01T08:58:54.675Z"
+    },
+    {
+      "id": "e17",
+      "nickname": "ややまも",
+      "questionType": "advice",
+      "difficulty": "データベースの作ろうと思ったら、一つ一つのデータを互いに区別するためにつける札（識別子）を、数字やアルファベットの並びで表現することが大事。出席番号や学籍番号のようなイメージ。",
+      "solution": "計算機が効率よくデータを整理できるようにするためで、他のデータベースから参照できなかったり、データベースを格納するソフトウェアが扱えなかったりすることになりかねない。",
+      "species": {
+        "title": "Helix pomatia",
+        "label": "Helix pomatia",
+        "pageUrl": "https://species.wikimedia.org/wiki/Helix_pomatia",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Helix_pomatia_%28Dourbes%29.jpg"
+      },
+      "creature": {
+        "archetype": "crawler",
+        "speed": 0.2,
+        "turniness": 0.3,
+        "verticalBias": -1,
+        "flap": 0,
+        "wobble": 0.7,
+        "bob": 0.1,
+        "scale": 1.3,
+        "persona": "ゆるやかに地を這う足波",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.829,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T11:33:05.252Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T11:33:05.261Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e17.gif",
+      "gifCompletedAt": "2026-07-01T11:35:54.905Z"
+    },
+    {
+      "id": "e18",
+      "nickname": "c",
+      "questionType": "challenge",
+      "difficulty": "似たようなパターンのクエリを何度も繰り返し書くようなことが出てくる。その度にクエリ全体を書くのは面倒。",
+      "solution": "クエリのテンプレートを作っておいて、パラメータの部分を実行時に埋め込むようにする。",
+      "species": {
+        "title": "Equus quagga",
+        "label": "Equus quagga",
+        "pageUrl": "https://species.wikimedia.org/wiki/Equus_quagga",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Burchell%27s_Zebra_%28Etosha%29.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.85,
+        "turniness": 0.18,
+        "verticalBias": -0.9,
+        "flap": 0.28,
+        "wobble": 0.22,
+        "bob": 0.52,
+        "scale": 2,
+        "persona": "草原を力強く闊歩する縞馬",
+        "source": "ai",
+        "reverseFacing": true
+      },
+      "spawn": {
+        "x": 0.166,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T15:48:48.440Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T15:48:48.457Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e18.gif",
+      "gifCompletedAt": "2026-07-01T15:51:15.951Z"
+    },
+    {
+      "id": "e19",
+      "nickname": "ながづみ",
+      "questionType": "advice",
+      "difficulty": "このアプリを作りました。質問やアンケートに協力してもらうのは非常に難しいですよね、そういった時にこういった楽しいなと思ってもらえる工夫が大切だと思ってます。",
+      "solution": "1時間もあればこんなアプリ作れます！ぜひトライしてください\nこのアプリはClaudeで生成して、Codexで画像を増幅してGifにしています！",
+      "species": {
+        "title": "チャイニーズ・クレステッド・ドッグ",
+        "label": "チャイニーズ・クレステッド・ドッグ",
+        "pageUrl": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%A3%E3%82%A4%E3%83%8B%E3%83%BC%E3%82%BA%E3%83%BB%E3%82%AF%E3%83%AC%E3%82%B9%E3%83%86%E3%83%83%E3%83%89%E3%83%BB%E3%83%89%E3%83%83%E3%82%B0",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/IndyStands.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.85,
+        "turniness": 0.55,
+        "verticalBias": -0.8,
+        "flap": 0.35,
+        "wobble": 0.2,
+        "bob": 0.55,
+        "scale": 1.9,
+        "persona": "軽やかに駆け回る気まぐれ小型犬",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.303,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-01T16:21:37.263Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-01T16:21:37.273Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e19.gif",
+      "gifCompletedAt": "2026-07-01T16:24:15.621Z"
+    },
+    {
+      "id": "e20",
+      "nickname": "ややまも",
+      "questionType": "advice",
+      "difficulty": "関連情報への参照は、参照先データにアクセスできる識別子を用いる。",
+      "solution": "特定のデータベースの情報を閲覧して、そこから関連する他のデータベースエントリを参照する場合、その情報に簡単にアクセスできると利便性が高まるから。Webページにリンクがあるとき、ワンクリックでリンク先情報にアクセスできることに大きな価値があるのと同じ。",
+      "species": {
+        "title": "Ailuropoda melanoleuca",
+        "label": "Ailuropoda melanoleuca",
+        "pageUrl": "https://species.wikimedia.org/wiki/Ailuropoda_melanoleuca",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Chengdu-pandas-d04.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.2,
+        "turniness": 0.15,
+        "verticalBias": -0.9,
+        "flap": 0.2,
+        "wobble": 0.35,
+        "bob": 0.45,
+        "scale": 1.35,
+        "persona": "のしのし歩く穏やかな大物",
+        "source": "ai",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.44,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-02T04:40:22.610Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-02T04:43:49.772Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e20.gif",
+      "gifCompletedAt": "2026-07-02T04:46:10.531Z"
+    },
+    {
+      "id": "e21",
+      "nickname": "ややまも",
+      "questionType": "challenge",
+      "difficulty": "データベースに格納されるデータの間に関係がある場合は、まとめてアクセスできるようにしたい。文献中に書かれる略語のデータベースAllieでは、表記揺れが多くあるので、意味的に同じもの同士にまとめてアクセスしたい。",
+      "solution": "予めクラスタリングして、そのクラスタを一つのエントリとしてアクセスできるようにした。",
+      "species": {
+        "title": "Elephas maximus sumatranus",
+        "label": "Elephas maximus sumatranus",
+        "pageUrl": "https://species.wikimedia.org/wiki/Elephas_maximus_sumatranus",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Elephant_Sumatra_ProfilG.jpg"
+      },
+      "creature": {
+        "archetype": "walker",
+        "speed": 0.7,
+        "turniness": 0.4,
+        "verticalBias": -0.3,
+        "flap": 0.4,
+        "wobble": 0.3,
+        "bob": 0.4,
+        "scale": 1.6,
+        "persona": "",
+        "source": "heuristic",
+        "reverseFacing": false
+      },
+      "spawn": {
+        "x": 0.577,
+        "y": 0.5
+      },
+      "createdAt": "2026-07-02T04:55:49.283Z",
+      "gifStatus": "ready",
+      "gifStartedAt": "2026-07-02T04:55:49.290Z",
+      "gifError": null,
+      "gifUrl": "./creatures/e21.gif",
+      "gifCompletedAt": "2026-07-02T04:58:12.008Z"
+    }
+  ]
+}

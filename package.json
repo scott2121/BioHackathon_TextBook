@@ -9,6 +9,7 @@
     "console": "node server.js",
     "dev": "node server.js",
     "build:ontology": "node bin/build-ontology.js",
+    "export:static": "node bin/export-static.js",
     "build:docs": "node bin/build-docs.js",
     "docs:serve": "mkdocs serve -a 0.0.0.0:8000"
   },

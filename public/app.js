@@ -11,6 +11,11 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const DPR = Math.min(2, window.devicePixelRatio || 1);
 
+// Static snapshot mode (GitHub Pages export): no server, entries baked into
+// ./data.json, images loaded straight from Wikimedia, all write UI hidden.
+// The flag is injected by bin/export-static.js; a live server never sets it.
+const STATIC = !!window.STATIC_SNAPSHOT;
+
 let ENTRIES = new Map(); // id -> entry
 let CREATURES = new Map(); // id -> view
 let STAGE = { w: 0, h: 0 };
@@ -64,7 +69,11 @@ function hhmmJST(iso) {
   return d.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Tokyo' });
 }
 function imgProxy(url) {
-  return url ? '/api/img?u=' + encodeURIComponent(url) : null;
+  if (!url) return null;
+  // Static export has no proxy; upload.wikimedia.org serves CORS headers, so
+  // direct loads still work for <img> and (with crossOrigin) for <canvas>.
+  if (STATIC) return url;
+  return '/api/img?u=' + encodeURIComponent(url);
 }
 const isHttpUrl = (u) => /^https?:\/\//i.test(String(u || '')); // never render javascript: hrefs
 const looksLikeUrl = (q) => /^https?:\/\//i.test(String(q || '').trim()); // Wikipedia/Wikispecies page URL paste
@@ -217,6 +226,7 @@ function loadCreatureImage(view) {
   const url = view.entry.species && view.entry.species.imageUrl;
   if (!url) { view.placeholder = true; layoutCanvas(view); return; }
   const img = new Image();
+  if (STATIC) img.crossOrigin = 'anonymous'; // keep the hit-test canvas untainted
   img.onload = () => {
     view.img = img;
     view.nw = img.naturalWidth || 1;
@@ -863,6 +873,7 @@ function previewCreature(id, vals) {
 // doesn't spam the server. Answer text is sent unchanged to pass validation.
 const creatureSaveTimers = new Map();
 function persistCreature(id) {
+  if (STATIC) return; // nowhere to save; preview-only
   const entry = ENTRIES.get(id);
   if (!entry) return;
   clearTimeout(creatureSaveTimers.get(id));
@@ -1336,17 +1347,24 @@ function connectSSE() {
 
 // ---------------- bootstrap ----------------
 async function init() {
+  if (STATIC) document.body.classList.add('static-snapshot');
   measureStage();
   wireForm();
   wireChrome();
   try {
-    const state = await api('/api/state');
+    const state = await api(STATIC ? './data.json' : '/api/state');
     for (const e of state.entries || []) syncCreature(e);
     updateChrome();
   } catch (e) {
     toast('読み込みに失敗しました: ' + e.message, true);
   }
-  connectSSE();
+  if (STATIC) {
+    const live = $('#live');
+    live.textContent = '● 記録スナップショット';
+    live.className = 'live live-on';
+  } else {
+    connectSSE();
+  }
   startLoop();
 }
 
