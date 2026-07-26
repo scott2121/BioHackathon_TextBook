@@ -28,6 +28,12 @@ npm run console                        # http://localhost:4173（LAN共有URLも
 ./start.sh
 ```
 
+`http://localhost:4173` の初期収録済み生きものは、Git管理された
+`docs/ecosystem/creatures/` のGIFを自動的に読み込みます。別のPCで
+`git pull` して起動した場合も追加コピーは不要で、写真のウェーブ表示ではなく
+同じGIFアニメーションが表示されます。新しく投稿された生きもののGIFは
+`public/creatures/` に生成され、生成完了後に自動で切り替わります。
+
 ## 生の声 → 本への反映（レビュー後ボタン方式）
 
 1. 参加者がコンソールから体験・知見・課題を投稿 → 即座に「生の声」として表示。
