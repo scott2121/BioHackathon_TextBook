@@ -22,7 +22,8 @@ import { gifEnabled, generateCreatureGif } from './lib/gif.js';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
 const ENTRIES = path.join(DATA, 'entries.json');
-const CREATURES_DIR = path.join(ROOT, 'public', 'creatures'); // generated GIFs (served static)
+const CREATURES_DIR = path.join(ROOT, 'public', 'creatures'); // newly generated runtime GIFs
+const PUBLISHED_CREATURES_DIR = path.join(ROOT, 'docs', 'ecosystem', 'creatures'); // Git-tracked seed GIFs
 const PORT = process.env.PORT || 4173;
 
 fs.mkdirSync(DATA, { recursive: true });
@@ -528,6 +529,14 @@ async function resolveWikiUrl(raw) {
 // --- API -------------------------------------------------------------------
 const app = express();
 app.use(express.json({ limit: '1mb' }));
+// Keep /creatures/... identical in the live console and the published exhibit.
+// New GIFs generated on this machine win; after a fresh git pull, committed GIFs
+// under docs/ecosystem/creatures provide the portable fallback.
+app.use(
+  '/creatures',
+  express.static(CREATURES_DIR),
+  express.static(PUBLISHED_CREATURES_DIR),
+);
 app.use(express.static(path.join(ROOT, 'public')));
 
 app.get('/api/state', (req, res) => {
@@ -768,15 +777,22 @@ app.get('/events', (req, res) => {
 // is still generating; persisted status lets us safely put it back on the
 // single-worker queue. Entries created by older versions have no gifStatus, so
 // a missing GIF is treated as pending as well.
+function creatureGifExists(gifUrl) {
+  const match = /^\/creatures\/([A-Za-z0-9][A-Za-z0-9._-]*\.gif)$/.exec(String(gifUrl || ''));
+  if (!match) return false;
+  return [CREATURES_DIR, PUBLISHED_CREATURES_DIR]
+    .some((dir) => fs.existsSync(path.join(dir, match[1])));
+}
+
 function resumePendingGifs() {
   if (!gifEnabled()) return;
   for (const entry of store.list()) {
-    if (entry.gifUrl) {
+    if (entry.gifUrl && creatureGifExists(entry.gifUrl)) {
       if (entry.gifStatus !== 'ready') store.update(entry.id, { gifStatus: 'ready' });
       continue;
     }
     if (!entry.species || !entry.species.imageUrl || entry.gifStatus === 'failed') continue;
-    store.update(entry.id, { gifStatus: 'queued', gifError: null });
+    store.update(entry.id, { gifUrl: null, gifStatus: 'queued', gifError: null });
     enqueueGif(entry.id, entry.species, entry.creature);
   }
 }
